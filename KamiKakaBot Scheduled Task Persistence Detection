@@ -1,0 +1,7 @@
+DeviceProcessEvents
+| where FileName contains "schtasks.exe"
+| where ProcessCommandLine contains  "/create"
+      and ProcessCommandLine contains "shutdown /l /f"
+      and ProcessCommandLine contains "weekly"
+| where InitiatingProcessAccountName contains "AUTHORI" or InitiatingProcessAccountName contains "AUTORI"
+| project Timestamp, DeviceName, ActionType, FileName,MD5 , Folder Path, ProcessCommandLine, InitiatingProcessAccountName, InitiatingProcessVersionInfoOriginalFileName, InitiatingProcessParentCreationTime
