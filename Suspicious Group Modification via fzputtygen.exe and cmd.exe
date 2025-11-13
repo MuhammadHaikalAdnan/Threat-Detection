@@ -1,0 +1,14 @@
+MITRE Tactic: Persistence/ Create Account
+
+MITRE Technique/Sub-technique: TA0005: Defense evasion
+
+Platform: Sentinel
+
+DataTypes: DeviceEvents
+
+Detection:
+DeviceProcessEvents
+| where FileName contains "cmd.exe"
+| where ActionType contains "ProcessCreated"
+| where ProcessCommandLine contains "net localgroup" 
+| where InitiatingProcessFileName == @"fzputtygen.exe"
