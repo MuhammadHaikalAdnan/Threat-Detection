@@ -1,0 +1,9 @@
+MITRE Tactic: Persistence/ Create Account
+
+MITRE Technique/Sub-technique: T0807: Command-Line Interface
+
+Detection:
+DeviceProcessEvents
+| where FileName contains "net.exe"
+| where InitiatingProcessFileName contains "cmd.exe"
+| where ProcessCommandLine contains "net  user /add /yes"
